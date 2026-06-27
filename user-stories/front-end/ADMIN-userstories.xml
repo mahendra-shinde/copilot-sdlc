@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<user-stories project="front-end" actor="Admin">
+  <story id="FE-ADMIN-001" priority="High">
+    <as-a>Admin</as-a>
+    <i-want>to manage products and pricing from a dashboard</i-want>
+    <so-that>I can keep catalog and offers updated</so-that>
+    <acceptance-criteria>
+      <criterion>Admin can create, edit, publish, and archive products.</criterion>
+      <criterion>Bulk import/export UI supports CSV templates.</criterion>
+      <criterion>Validation errors are shown field-wise before save.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-ADMIN-002" priority="High">
+    <as-a>Admin</as-a>
+    <i-want>to manage promotions and coupons</i-want>
+    <so-that>I can run campaigns effectively</so-that>
+    <acceptance-criteria>
+      <criterion>Coupon create/edit form supports validity and usage limits.</criterion>
+      <criterion>Campaign status and redemption summary are visible.</criterion>
+      <criterion>UI prevents invalid date ranges and conflicting rules.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-ADMIN-003" priority="Medium">
+    <as-a>Admin</as-a>
+    <i-want>to view operational reports</i-want>
+    <so-that>I can monitor business KPIs</so-that>
+    <acceptance-criteria>
+      <criterion>Dashboard shows sales, conversion, and return metrics.</criterion>
+      <criterion>Reports can be filtered by date, city, and branch.</criterion>
+      <criterion>Export actions generate CSV and XLS files.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-ADMIN-004" priority="High">
+    <as-a>Admin</as-a>
+    <i-want>to manage role-based access</i-want>
+    <so-that>users only see authorized modules</so-that>
+    <acceptance-criteria>
+      <criterion>Role assignment UI supports admin, store manager, and support roles.</criterion>
+      <criterion>Unauthorized menus/actions are hidden or disabled.</criterion>
+      <criterion>Permission changes reflect on next token refresh.</criterion>
+    </acceptance-criteria>
+  </story>
+</user-stories>

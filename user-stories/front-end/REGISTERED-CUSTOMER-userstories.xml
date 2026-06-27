@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<user-stories project="front-end" actor="Registered Customer">
+  <story id="FE-CUST-001" priority="High">
+    <as-a>Registered Customer</as-a>
+    <i-want>to manage my cart</i-want>
+    <so-that>I can review and update items before purchase</so-that>
+    <acceptance-criteria>
+      <criterion>Quantity update, remove, and move-to-wishlist actions are available.</criterion>
+      <criterion>Cart totals update immediately on each action.</criterion>
+      <criterion>Cart persists across sessions for logged-in users.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-CUST-002" priority="High">
+    <as-a>Registered Customer</as-a>
+    <i-want>to complete checkout with saved addresses and payment options</i-want>
+    <so-that>I can place orders quickly</so-that>
+    <acceptance-criteria>
+      <criterion>Checkout displays saved addresses and allows adding a new address.</criterion>
+      <criterion>Coupon apply/remove workflow is available with clear messages.</criterion>
+      <criterion>Order confirmation screen shows order number and summary.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-CUST-003" priority="High">
+    <as-a>Registered Customer</as-a>
+    <i-want>to track my order status</i-want>
+    <so-that>I know shipment progress and ETA</so-that>
+    <acceptance-criteria>
+      <criterion>Order timeline shows all major milestones.</criterion>
+      <criterion>Shipment tracking link opens courier details when available.</criterion>
+      <criterion>Status refresh works without full page reload.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-CUST-004" priority="Medium">
+    <as-a>Registered Customer</as-a>
+    <i-want>to request return or replacement</i-want>
+    <so-that>I can resolve defective or unwanted deliveries</so-that>
+    <acceptance-criteria>
+      <criterion>Return window and eligibility are shown per order item.</criterion>
+      <criterion>User can select reason and upload evidence images.</criterion>
+      <criterion>Return request status is visible in account order history.</criterion>
+    </acceptance-criteria>
+  </story>
+</user-stories>

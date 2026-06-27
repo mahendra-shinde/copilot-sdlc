@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<user-stories project="front-end" actor="Guest">
+  <story id="FE-GUEST-001" priority="High">
+    <as-a>Guest</as-a>
+    <i-want>to browse product categories and listings</i-want>
+    <so-that>I can discover products without signing in</so-that>
+    <acceptance-criteria>
+      <criterion>Category page displays product cards with image, price, and stock badge.</criterion>
+      <criterion>Pagination or infinite scroll works on desktop and mobile breakpoints.</criterion>
+      <criterion>Loading and empty states are shown for each list view.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-GUEST-002" priority="High">
+    <as-a>Guest</as-a>
+    <i-want>to search products using filters</i-want>
+    <so-that>I can quickly narrow down relevant items</so-that>
+    <acceptance-criteria>
+      <criterion>Search supports keyword, price range, brand, and rating filters.</criterion>
+      <criterion>Applied filters are visible and removable from the UI.</criterion>
+      <criterion>Search state is preserved in URL query parameters.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-GUEST-003" priority="Medium">
+    <as-a>Guest</as-a>
+    <i-want>to view product details</i-want>
+    <so-that>I can evaluate a product before adding to cart</so-that>
+    <acceptance-criteria>
+      <criterion>Product page shows gallery, price, offer, description, and delivery estimate widget.</criterion>
+      <criterion>UI indicates location-based stock availability.</criterion>
+      <criterion>SEO meta title, description, and canonical tags are rendered.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-GUEST-004" priority="High">
+    <as-a>Guest</as-a>
+    <i-want>to register or sign in from cart/checkout prompt</i-want>
+    <so-that>I can continue purchase securely</so-that>
+    <acceptance-criteria>
+      <criterion>Guest sees non-blocking sign-in prompt at checkout entry.</criterion>
+      <criterion>On successful login, the user returns to the same checkout step.</criterion>
+      <criterion>Validation errors are clear and accessible.</criterion>
+    </acceptance-criteria>
+  </story>
+</user-stories>

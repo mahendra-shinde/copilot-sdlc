@@ -1,0 +1,61 @@
+"Story ID","Title","Body","Acceptance Criteria","Priority","Status","Type","Role","Labels","Estimate (SP)"
+"FE-ADMIN-001","FE-ADMIN-001 - to manage products and pricing from a dashboard","As a Admin, I want to manage products and pricing from a dashboard so that I can keep catalog and offers updated.","- Admin can create, edit, publish, and archive products.
+- Bulk import/export UI supports CSV templates.
+- Validation errors are shown field-wise before save.","High","Backlog","User Story","Admin","front-end,Admin,Priority-High","8"
+"FE-ADMIN-002","FE-ADMIN-002 - to manage promotions and coupons","As a Admin, I want to manage promotions and coupons so that I can run campaigns effectively.","- Coupon create/edit form supports validity and usage limits.
+- Campaign status and redemption summary are visible.
+- UI prevents invalid date ranges and conflicting rules.","High","Backlog","User Story","Admin","front-end,Admin,Priority-High","8"
+"FE-ADMIN-003","FE-ADMIN-003 - to view operational reports","As a Admin, I want to view operational reports so that I can monitor business KPIs.","- Dashboard shows sales, conversion, and return metrics.
+- Reports can be filtered by date, city, and branch.
+- Export actions generate CSV and XLS files.","Medium","Backlog","User Story","Admin","front-end,Admin,Priority-Medium","5"
+"FE-ADMIN-004","FE-ADMIN-004 - to manage role-based access","As a Admin, I want to manage role-based access so that users only see authorized modules.","- Role assignment UI supports admin, store manager, and support roles.
+- Unauthorized menus/actions are hidden or disabled.
+- Permission changes reflect on next token refresh.","High","Backlog","User Story","Admin","front-end,Admin,Priority-High","8"
+"FE-GUEST-001","FE-GUEST-001 - to browse product categories and listings","As a Guest, I want to browse product categories and listings so that I can discover products without signing in.","- Category page displays product cards with image, price, and stock badge.
+- Pagination or infinite scroll works on desktop and mobile breakpoints.
+- Loading and empty states are shown for each list view.","High","Backlog","User Story","Guest","front-end,Guest,Priority-High","8"
+"FE-GUEST-002","FE-GUEST-002 - to search products using filters","As a Guest, I want to search products using filters so that I can quickly narrow down relevant items.","- Search supports keyword, price range, brand, and rating filters.
+- Applied filters are visible and removable from the UI.
+- Search state is preserved in URL query parameters.","High","Backlog","User Story","Guest","front-end,Guest,Priority-High","8"
+"FE-GUEST-003","FE-GUEST-003 - to view product details","As a Guest, I want to view product details so that I can evaluate a product before adding to cart.","- Product page shows gallery, price, offer, description, and delivery estimate widget.
+- UI indicates location-based stock availability.
+- SEO meta title, description, and canonical tags are rendered.","Medium","Backlog","User Story","Guest","front-end,Guest,Priority-Medium","5"
+"FE-GUEST-004","FE-GUEST-004 - to register or sign in from cart/checkout prompt","As a Guest, I want to register or sign in from cart/checkout prompt so that I can continue purchase securely.","- Guest sees non-blocking sign-in prompt at checkout entry.
+- On successful login, the user returns to the same checkout step.
+- Validation errors are clear and accessible.","High","Backlog","User Story","Guest","front-end,Guest,Priority-High","8"
+"FE-CUST-001","FE-CUST-001 - to manage my cart","As a Registered Customer, I want to manage my cart so that I can review and update items before purchase.","- Quantity update, remove, and move-to-wishlist actions are available.
+- Cart totals update immediately on each action.
+- Cart persists across sessions for logged-in users.","High","Backlog","User Story","Registered Customer","front-end,Registered Customer,Priority-High","8"
+"FE-CUST-002","FE-CUST-002 - to complete checkout with saved addresses and payment options","As a Registered Customer, I want to complete checkout with saved addresses and payment options so that I can place orders quickly.","- Checkout displays saved addresses and allows adding a new address.
+- Coupon apply/remove workflow is available with clear messages.
+- Order confirmation screen shows order number and summary.","High","Backlog","User Story","Registered Customer","front-end,Registered Customer,Priority-High","8"
+"FE-CUST-003","FE-CUST-003 - to track my order status","As a Registered Customer, I want to track my order status so that I know shipment progress and ETA.","- Order timeline shows all major milestones.
+- Shipment tracking link opens courier details when available.
+- Status refresh works without full page reload.","High","Backlog","User Story","Registered Customer","front-end,Registered Customer,Priority-High","8"
+"FE-CUST-004","FE-CUST-004 - to request return or replacement","As a Registered Customer, I want to request return or replacement so that I can resolve defective or unwanted deliveries.","- Return window and eligibility are shown per order item.
+- User can select reason and upload evidence images.
+- Return request status is visible in account order history.","Medium","Backlog","User Story","Registered Customer","front-end,Registered Customer,Priority-Medium","5"
+"FE-STORE-001","FE-STORE-001 - to view branch-specific inventory","As a Store Manager, I want to view branch-specific inventory so that I can monitor stock for my location.","- Inventory table is pre-filtered to manager's assigned branch.
+- Low-stock items are highlighted with threshold badges.
+- Search by SKU and product name is supported.","High","Backlog","User Story","Store Manager","front-end,Store Manager,Priority-High","8"
+"FE-STORE-002","FE-STORE-002 - to process BOPIS orders","As a Store Manager, I want to process BOPIS orders so that I can prepare and hand over orders in-store.","- Pickup queue shows ready-for-pickup orders.
+- Pickup handover requires OTP verification input.
+- Status update to picked-up is reflected immediately.","High","Backlog","User Story","Store Manager","front-end,Store Manager,Priority-High","8"
+"FE-STORE-003","FE-STORE-003 - to accept in-store returns","As a Store Manager, I want to accept in-store returns so that customers can return eligible items quickly.","- Return intake form validates order item eligibility.
+- Manager can record condition and reason.
+- Return receipt can be generated for customer acknowledgement.","Medium","Backlog","User Story","Store Manager","front-end,Store Manager,Priority-Medium","5"
+"FE-STORE-004","FE-STORE-004 - to view branch daily summary","As a Store Manager, I want to view branch daily summary so that I can report branch operations accurately.","- Summary includes pickups, returns, stock adjustments, and pending actions.
+- Date filter defaults to current day.
+- Data can be exported in CSV format.","Medium","Backlog","User Story","Store Manager","front-end,Store Manager,Priority-Medium","5"
+"FE-SUP-001","FE-SUP-001 - to search customers and orders quickly","As a Support Agent, I want to search customers and orders quickly so that I can resolve issues on calls/chats.","- Search supports phone, email, order number, and shipment ID.
+- Result page shows customer profile and recent order timeline.
+- Quick actions are available for cancellation and escalation.","High","Backlog","User Story","Support Agent","front-end,Support Agent,Priority-High","8"
+"FE-SUP-002","FE-SUP-002 - to create and track support tickets","As a Support Agent, I want to create and track support tickets so that I can manage customer issues with SLA visibility.","- Ticket creation captures category, severity, and notes.
+- SLA timer is visible with breach warning states.
+- Ticket status transitions are permission controlled.","High","Backlog","User Story","Support Agent","front-end,Support Agent,Priority-High","8"
+"FE-SUP-003","FE-SUP-003 - to trigger refunds after approval","As a Support Agent, I want to trigger refunds after approval so that customers receive timely resolutions.","- Refund action requires reason and approval reference.
+- UI displays current refund state and gateway reference.
+- Customer notification is triggered after successful initiation.","Medium","Backlog","User Story","Support Agent","front-end,Support Agent,Priority-Medium","5"
+"FE-SUP-004","FE-SUP-004 - to view communication history","As a Support Agent, I want to view communication history so that I can respond with full context.","- Order-level timeline includes email/SMS/WhatsApp events.
+- Failed notifications are clearly marked.
+- Agent notes are append-only with timestamps.","Medium","Backlog","User Story","Support Agent","front-end,Support Agent,Priority-Medium","5"

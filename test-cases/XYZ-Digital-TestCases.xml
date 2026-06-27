@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<test-cases project="XYZ Digital E-Commerce" version="1.0" date="2026-06-27">
+  <metadata>
+    <scope>Web application test coverage with strong focus on edge and negative scenarios.</scope>
+    <note>Includes customer storefront, checkout, account, branch operations, and support flows.</note>
+  </metadata>
+
+  <suite id="AUTH" name="Authentication and Account">
+    <test-case id="TC-AUTH-001" priority="High" type="Positive">
+      <title>Register with valid email OTP flow</title>
+      <preconditions>User is logged out and OTP service is available.</preconditions>
+      <steps>
+        <step>Open registration page and enter valid email and password.</step>
+        <step>Request OTP and submit correct OTP within validity window.</step>
+      </steps>
+      <expected-result>Account is created; user lands on authenticated home page.</expected-result>
+    </test-case>
+
+    <test-case id="TC-AUTH-002" priority="High" type="Negative">
+      <title>Registration with already registered email</title>
+      <preconditions>Email already exists in the system.</preconditions>
+      <steps>
+        <step>Enter existing email during registration.</step>
+        <step>Submit form.</step>
+      </steps>
+      <expected-result>Registration is blocked with clear message; no duplicate account created.</expected-result>
+    </test-case>
+
+    <test-case id="TC-AUTH-003" priority="High" type="Edge">
+      <title>OTP expiration boundary check</title>
+      <preconditions>OTP validity is configured (example: 5 minutes).</preconditions>
+      <steps>
+        <step>Generate OTP.</step>
+        <step>Submit OTP exactly at expiry and one second after expiry.</step>
+      </steps>
+      <expected-result>Expired OTP is rejected; only valid, in-window OTP is accepted.</expected-result>
+    </test-case>
+
+    <test-case id="TC-AUTH-004" priority="High" type="Security">
+      <title>Account lock/rate limit on repeated failed login</title>
+      <preconditions>Rate limiting policy is enabled.</preconditions>
+      <steps>
+        <step>Attempt login repeatedly with incorrect password.</step>
+      </steps>
+      <expected-result>Further attempts are throttled/blocked; security event is logged.</expected-result>
+    </test-case>
+
+    <test-case id="TC-AUTH-005" priority="Medium" type="Edge">
+      <title>Password reset token one-time usage</title>
+      <preconditions>Password reset token is generated.</preconditions>
+      <steps>
+        <step>Use token once to reset password successfully.</step>
+        <step>Reuse same token again.</step>
+      </steps>
+      <expected-result>Second attempt fails; token is invalid after first successful reset.</expected-result>
+    </test-case>
+  </suite>
+
+  <suite id="CATALOG" name="Catalog and Search">
+    <test-case id="TC-CAT-001" priority="High" type="Positive">
+      <title>Category listing loads with default sort</title>
+      <preconditions>Products exist under selected category.</preconditions>
+      <steps>
+        <step>Open category page.</step>
+      </steps>
+      <expected-result>Products are listed with image, name, price, and stock badge.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CAT-002" priority="High" type="Edge">
+      <title>Search with multiple filters and no results</title>
+      <preconditions>Search endpoint is available.</preconditions>
+      <steps>
+        <step>Apply keyword plus restrictive filters producing zero results.</step>
+      </steps>
+      <expected-result>Empty state appears with no UI break; filters remain editable.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CAT-003" priority="Medium" type="Negative">
+      <title>Invalid query parameters in search URL</title>
+      <preconditions>Search page is reachable with URL params.</preconditions>
+      <steps>
+        <step>Use malformed query params (negative page index, invalid price range).</step>
+      </steps>
+      <expected-result>System gracefully resets to safe defaults or shows validation message.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CAT-004" priority="Medium" type="Edge">
+      <title>Very long search keyword input</title>
+      <preconditions>Search input field is active.</preconditions>
+      <steps>
+        <step>Enter a very long keyword (for example, 500+ characters).</step>
+        <step>Submit search.</step>
+      </steps>
+      <expected-result>Input is safely handled/truncated; no crash or injection behavior.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CAT-005" priority="High" type="Edge">
+      <title>Location-based stock change during browsing</title>
+      <preconditions>Product stock can be updated in background.</preconditions>
+      <steps>
+        <step>Open product detail for low-stock item.</step>
+        <step>Simulate stock depletion from another channel.</step>
+        <step>Refresh or add to cart.</step>
+      </steps>
+      <expected-result>UI and API reflect latest stock state; unavailable item cannot be purchased.</expected-result>
+    </test-case>
+  </suite>
+
+  <suite id="CART" name="Cart and Checkout Preparation">
+    <test-case id="TC-CART-001" priority="High" type="Positive">
+      <title>Add item to cart and update quantity</title>
+      <preconditions>Item is in stock.</preconditions>
+      <steps>
+        <step>Add item to cart.</step>
+        <step>Update quantity within allowed limits.</step>
+      </steps>
+      <expected-result>Cart line item updates and totals recalculate correctly.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CART-002" priority="High" type="Negative">
+      <title>Attempt quantity above available inventory</title>
+      <preconditions>Known limited stock item exists.</preconditions>
+      <steps>
+        <step>Set cart quantity above available stock.</step>
+      </steps>
+      <expected-result>Operation is blocked with stock-limit message; cart remains valid.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CART-003" priority="High" type="Edge">
+      <title>Concurrent cart updates from two tabs</title>
+      <preconditions>User is logged in across two browser tabs.</preconditions>
+      <steps>
+        <step>Change same cart item quantity differently in both tabs rapidly.</step>
+      </steps>
+      <expected-result>Final cart state is consistent; no duplicate or corrupted line items.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CART-004" priority="Medium" type="Edge">
+      <title>Coupon apply then item removal impacts eligibility</title>
+      <preconditions>Coupon has minimum cart value rule.</preconditions>
+      <steps>
+        <step>Apply coupon on eligible cart.</step>
+        <step>Remove item causing cart to drop below threshold.</step>
+      </steps>
+      <expected-result>Coupon is auto-removed or marked invalid; totals update correctly.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CART-005" priority="Medium" type="Negative">
+      <title>Apply expired coupon code</title>
+      <preconditions>Expired coupon code is known.</preconditions>
+      <steps>
+        <step>Enter and apply expired code.</step>
+      </steps>
+      <expected-result>Coupon is rejected with explicit reason and no price change.</expected-result>
+    </test-case>
+  </suite>
+
+  <suite id="CHECKOUT" name="Checkout, Payment, and Order">
+    <test-case id="TC-CHK-001" priority="High" type="Positive">
+      <title>Successful prepaid checkout with valid address</title>
+      <preconditions>User has items in cart and valid payment method.</preconditions>
+      <steps>
+        <step>Select delivery address and payment mode.</step>
+        <step>Complete payment.</step>
+      </steps>
+      <expected-result>Order is created once, payment marked successful, confirmation displayed.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CHK-002" priority="High" type="Edge">
+      <title>Payment callback retry idempotency</title>
+      <preconditions>Same payment callback can arrive more than once.</preconditions>
+      <steps>
+        <step>Trigger duplicate payment success callback events.</step>
+      </steps>
+      <expected-result>Only one order/payment record is finalized; duplicates are ignored safely.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CHK-003" priority="High" type="Negative">
+      <title>Payment timeout then user retries checkout</title>
+      <preconditions>Payment gateway timeout can be simulated.</preconditions>
+      <steps>
+        <step>Initiate payment and force timeout.</step>
+        <step>Retry payment from order pending/retry flow.</step>
+      </steps>
+      <expected-result>No duplicate order; final status resolves correctly after retry.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CHK-004" priority="High" type="Edge">
+      <title>Inventory sold out between payment initiation and confirmation</title>
+      <preconditions>Low stock item in cart.</preconditions>
+      <steps>
+        <step>Start checkout.</step>
+        <step>Consume last stock from parallel order flow.</step>
+        <step>Complete payment attempt.</step>
+      </steps>
+      <expected-result>System handles conflict per policy (reserve or refund flow) without inconsistent order state.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CHK-005" priority="Medium" type="Negative">
+      <title>COD blocked for restricted pincode</title>
+      <preconditions>Pincode has COD restriction configured.</preconditions>
+      <steps>
+        <step>Use restricted pincode and proceed to payment options.</step>
+      </steps>
+      <expected-result>COD option is hidden/disabled with policy message.</expected-result>
+    </test-case>
+
+    <test-case id="TC-CHK-006" priority="High" type="Security">
+      <title>Tampered client-side price during checkout</title>
+      <preconditions>Interceptable client payload in browser.</preconditions>
+      <steps>
+        <step>Manipulate price/discount fields in request before submit.</step>
+      </steps>
+      <expected-result>Server recalculates authoritative totals; tampered request is rejected/logged.</expected-result>
+    </test-case>
+  </suite>
+
+  <suite id="ORDER" name="Order Tracking, Cancellation, and Returns">
+    <test-case id="TC-ORD-001" priority="High" type="Positive">
+      <title>Order tracking timeline visibility</title>
+      <preconditions>Order exists with multiple status updates.</preconditions>
+      <steps>
+        <step>Open order details and timeline.</step>
+      </steps>
+      <expected-result>Statuses appear in correct chronological order with timestamps.</expected-result>
+    </test-case>
+
+    <test-case id="TC-ORD-002" priority="Medium" type="Edge">
+      <title>Out-of-order shipment webhook events</title>
+      <preconditions>Logistics events can be replayed out of sequence.</preconditions>
+      <steps>
+        <step>Send shipment events in reverse/mixed order.</step>
+      </steps>
+      <expected-result>System resolves to valid final status; timeline remains coherent.</expected-result>
+    </test-case>
+
+    <test-case id="TC-ORD-003" priority="High" type="Negative">
+      <title>Cancellation after shipment dispatch</title>
+      <preconditions>Order is already in shipped state.</preconditions>
+      <steps>
+        <step>Attempt order/item cancellation.</step>
+      </steps>
+      <expected-result>Cancellation blocked with policy-compliant message; return option suggested if applicable.</expected-result>
+    </test-case>
+
+    <test-case id="TC-ORD-004" priority="High" type="Edge">
+      <title>Return request at policy boundary date</title>
+      <preconditions>Return window is configured (for example, 7 days after delivery).</preconditions>
+      <steps>
+        <step>Create return request just before and just after window expiry.</step>
+      </steps>
+      <expected-result>In-window request accepted; post-window request rejected with clear reason.</expected-result>
+    </test-case>
+
+    <test-case id="TC-ORD-005" priority="High" type="Positive">
+      <title>Refund status propagation after return approval</title>
+      <preconditions>Return is approved and refund initiated.</preconditions>
+      <steps>
+        <step>Observe order history and notification timeline.</step>
+      </steps>
+      <expected-result>Refund state is visible to customer and consistent with payment gateway status.</expected-result>
+    </test-case>
+  </suite>
+
+  <suite id="BOPIS" name="Store Pickup and Branch Operations">
+    <test-case id="TC-BOPIS-001" priority="High" type="Positive">
+      <title>Select in-store pickup for eligible branch item</title>
+      <preconditions>Item stock exists at chosen branch.</preconditions>
+      <steps>
+        <step>Select branch pickup option during checkout.</step>
+      </steps>
+      <expected-result>Order is created with pickup fulfillment type and branch details.</expected-result>
+    </test-case>
+
+    <test-case id="TC-BOPIS-002" priority="High" type="Negative">
+      <title>Attempt pickup where branch stock is unavailable</title>
+      <preconditions>Branch has zero stock for selected item.</preconditions>
+      <steps>
+        <step>Select unavailable branch and attempt confirmation.</step>
+      </steps>
+      <expected-result>Pickup selection blocked; alternate branch or delivery suggested.</expected-result>
+    </test-case>
+
+    <test-case id="TC-BOPIS-003" priority="High" type="Security">
+      <title>Pickup handover with wrong OTP</title>
+      <preconditions>Pickup order is ready at branch.</preconditions>
+      <steps>
+        <step>Enter incorrect OTP during handover.</step>
+      </steps>
+      <expected-result>Handover denied; failed attempt logged and status unchanged.</expected-result>
+    </test-case>
+
+    <test-case id="TC-BOPIS-004" priority="Medium" type="Edge">
+      <title>Pickup OTP reuse prevention</title>
+      <preconditions>Pickup completed successfully once.</preconditions>
+      <steps>
+        <step>Attempt second handover action with same OTP.</step>
+      </steps>
+      <expected-result>OTP reuse is rejected; duplicate pickup completion is impossible.</expected-result>
+    </test-case>
+
+    <test-case id="TC-BOPIS-005" priority="Medium" type="Positive">
+      <title>In-store return intake at eligible branch</title>
+      <preconditions>Delivered order is return-eligible at branch.</preconditions>
+      <steps>
+        <step>Store manager initiates return intake from branch console.</step>
+      </steps>
+      <expected-result>Return is recorded with branch reference and customer acknowledgement receipt.</expected-result>
+    </test-case>
+  </suite>
+
+  <suite id="ADMIN" name="Admin, Promotions, and RBAC">
+    <test-case id="TC-ADM-001" priority="High" type="Positive">
+      <title>Create product with variants and publish</title>
+      <preconditions>Admin user has catalog permissions.</preconditions>
+      <steps>
+        <step>Create product with mandatory fields and at least one variant.</step>
+        <step>Publish product.</step>
+      </steps>
+      <expected-result>Product is published and visible on storefront.</expected-result>
+    </test-case>
+
+    <test-case id="TC-ADM-002" priority="High" type="Negative">
+      <title>Publish product with missing mandatory fields</title>
+      <preconditions>Admin is on product create/edit form.</preconditions>
+      <steps>
+        <step>Leave required fields blank and attempt publish.</step>
+      </steps>
+      <expected-result>Validation blocks publish with field-level errors.</expected-result>
+    </test-case>
+
+    <test-case id="TC-ADM-003" priority="High" type="Edge">
+      <title>Coupon usage limit race condition</title>
+      <preconditions>Coupon has low global usage limit.</preconditions>
+      <steps>
+        <step>Apply same coupon concurrently from multiple checkouts near limit.</step>
+      </steps>
+      <expected-result>Usage cap is enforced atomically; excess attempts are rejected.</expected-result>
+    </test-case>
+
+    <test-case id="TC-ADM-004" priority="High" type="Security">
+      <title>RBAC enforcement for unauthorized module access</title>
+      <preconditions>Non-admin user session exists.</preconditions>
+      <steps>
+        <step>Access admin-only endpoint/page via direct URL.</step>
+      </steps>
+      <expected-result>Access is denied (403 or redirect) and action is not executed.</expected-result>
+    </test-case>
+
+    <test-case id="TC-ADM-005" priority="Medium" type="Audit">
+      <title>Audit log integrity for critical admin actions</title>
+      <preconditions>Audit logging is enabled.</preconditions>
+      <steps>
+        <step>Perform product price update and role change action.</step>
+        <step>Inspect audit records.</step>
+      </steps>
+      <expected-result>Audit entries include actor, timestamp, before/after context, and are immutable.</expected-result>
+    </test-case>
+  </suite>
+
+  <suite id="SUPPORT" name="Customer Support and Ticketing">
+    <test-case id="TC-SUP-001" priority="High" type="Positive">
+      <title>Create support ticket with mandatory fields</title>
+      <preconditions>Support agent is authenticated.</preconditions>
+      <steps>
+        <step>Create ticket with category, severity, and description.</step>
+      </steps>
+      <expected-result>Ticket is created with unique ID and initial SLA timer.</expected-result>
+    </test-case>
+
+    <test-case id="TC-SUP-002" priority="Medium" type="Edge">
+      <title>SLA breach calculation across timezone/day boundary</title>
+      <preconditions>Ticket created near day-end with SLA policy configured.</preconditions>
+      <steps>
+        <step>Simulate passage across midnight and verify SLA status.</step>
+      </steps>
+      <expected-result>SLA timers and breach state remain accurate and consistent.</expected-result>
+    </test-case>
+
+    <test-case id="TC-SUP-003" priority="High" type="Security">
+      <title>Mask sensitive fields in support lookup response</title>
+      <preconditions>Support role has limited PII access policy.</preconditions>
+      <steps>
+        <step>Lookup customer by phone/email from support UI.</step>
+      </steps>
+      <expected-result>Only permitted PII is visible; restricted fields are masked.</expected-result>
+    </test-case>
+
+    <test-case id="TC-SUP-004" priority="Medium" type="Negative">
+      <title>Refund initiation without required approval reference</title>
+      <preconditions>Refund action is available for ticket.</preconditions>
+      <steps>
+        <step>Attempt refund trigger without approval metadata.</step>
+      </steps>
+      <expected-result>Action is blocked with validation message; no gateway call sent.</expected-result>
+    </test-case>
+  </suite>
+
+  <suite id="NFR" name="Performance, Reliability, and Security Edge Cases">
+    <test-case id="TC-NFR-001" priority="High" type="Performance">
+      <title>Peak traffic load on search and checkout</title>
+      <preconditions>Load test environment mirrors production-scale configuration.</preconditions>
+      <steps>
+        <step>Run peak concurrent user simulation with heavy search and checkout mix.</step>
+      </steps>
+      <expected-result>System stays within agreed latency/error thresholds; no cascading failures.</expected-result>
+    </test-case>
+
+    <test-case id="TC-NFR-002" priority="High" type="Reliability">
+      <title>Payment gateway temporary outage handling</title>
+      <preconditions>Gateway outage simulation tools are available.</preconditions>
+      <steps>
+        <step>Trigger checkout while payment gateway returns errors/timeouts.</step>
+      </steps>
+      <expected-result>Graceful user messaging, safe retries, and no inconsistent order states.</expected-result>
+    </test-case>
+
+    <test-case id="TC-NFR-003" priority="High" type="Security">
+      <title>SQL/NoSQL injection input hardening</title>
+      <preconditions>Search and form fields accept text input.</preconditions>
+      <steps>
+        <step>Submit known SQL/NoSQL injection payload patterns in inputs.</step>
+      </steps>
+      <expected-result>Payloads are neutralized; no unauthorized query behavior occurs.</expected-result>
+    </test-case>
+
+    <test-case id="TC-NFR-004" priority="High" type="Security">
+      <title>XSS payload handling in profile and support notes</title>
+      <preconditions>Text fields support user-generated content.</preconditions>
+      <steps>
+        <step>Submit reflected and stored XSS strings.</step>
+      </steps>
+      <expected-result>Content is sanitized/escaped; scripts never execute in UI.</expected-result>
+    </test-case>
+
+    <test-case id="TC-NFR-005" priority="Medium" type="Reliability">
+      <title>Service restart during asynchronous job processing</title>
+      <preconditions>Queued jobs exist (notifications/refunds/reconciliation).</preconditions>
+      <steps>
+        <step>Restart worker service during active processing.</step>
+      </steps>
+      <expected-result>Jobs resume safely without duplication or data loss.</expected-result>
+    </test-case>
+
+    <test-case id="TC-NFR-006" priority="Medium" type="Backup-DR">
+      <title>Restore drill for order and inventory data</title>
+      <preconditions>Latest backups are available.</preconditions>
+      <steps>
+        <step>Perform restore to recovery environment.</step>
+        <step>Validate data consistency checks for orders and stock.</step>
+      </steps>
+      <expected-result>Recovery meets RPO/RTO goals and data integrity checks pass.</expected-result>
+    </test-case>
+  </suite>
+</test-cases>

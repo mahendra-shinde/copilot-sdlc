@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<user-stories project="front-end" actor="Store Manager">
+  <story id="FE-STORE-001" priority="High">
+    <as-a>Store Manager</as-a>
+    <i-want>to view branch-specific inventory</i-want>
+    <so-that>I can monitor stock for my location</so-that>
+    <acceptance-criteria>
+      <criterion>Inventory table is pre-filtered to manager's assigned branch.</criterion>
+      <criterion>Low-stock items are highlighted with threshold badges.</criterion>
+      <criterion>Search by SKU and product name is supported.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-STORE-002" priority="High">
+    <as-a>Store Manager</as-a>
+    <i-want>to process BOPIS orders</i-want>
+    <so-that>I can prepare and hand over orders in-store</so-that>
+    <acceptance-criteria>
+      <criterion>Pickup queue shows ready-for-pickup orders.</criterion>
+      <criterion>Pickup handover requires OTP verification input.</criterion>
+      <criterion>Status update to picked-up is reflected immediately.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-STORE-003" priority="Medium">
+    <as-a>Store Manager</as-a>
+    <i-want>to accept in-store returns</i-want>
+    <so-that>customers can return eligible items quickly</so-that>
+    <acceptance-criteria>
+      <criterion>Return intake form validates order item eligibility.</criterion>
+      <criterion>Manager can record condition and reason.</criterion>
+      <criterion>Return receipt can be generated for customer acknowledgement.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-STORE-004" priority="Medium">
+    <as-a>Store Manager</as-a>
+    <i-want>to view branch daily summary</i-want>
+    <so-that>I can report branch operations accurately</so-that>
+    <acceptance-criteria>
+      <criterion>Summary includes pickups, returns, stock adjustments, and pending actions.</criterion>
+      <criterion>Date filter defaults to current day.</criterion>
+      <criterion>Data can be exported in CSV format.</criterion>
+    </acceptance-criteria>
+  </story>
+</user-stories>

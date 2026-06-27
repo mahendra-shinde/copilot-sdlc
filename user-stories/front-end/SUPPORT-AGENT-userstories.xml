@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<user-stories project="front-end" actor="Support Agent">
+  <story id="FE-SUP-001" priority="High">
+    <as-a>Support Agent</as-a>
+    <i-want>to search customers and orders quickly</i-want>
+    <so-that>I can resolve issues on calls/chats</so-that>
+    <acceptance-criteria>
+      <criterion>Search supports phone, email, order number, and shipment ID.</criterion>
+      <criterion>Result page shows customer profile and recent order timeline.</criterion>
+      <criterion>Quick actions are available for cancellation and escalation.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-SUP-002" priority="High">
+    <as-a>Support Agent</as-a>
+    <i-want>to create and track support tickets</i-want>
+    <so-that>I can manage customer issues with SLA visibility</so-that>
+    <acceptance-criteria>
+      <criterion>Ticket creation captures category, severity, and notes.</criterion>
+      <criterion>SLA timer is visible with breach warning states.</criterion>
+      <criterion>Ticket status transitions are permission controlled.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-SUP-003" priority="Medium">
+    <as-a>Support Agent</as-a>
+    <i-want>to trigger refunds after approval</i-want>
+    <so-that>customers receive timely resolutions</so-that>
+    <acceptance-criteria>
+      <criterion>Refund action requires reason and approval reference.</criterion>
+      <criterion>UI displays current refund state and gateway reference.</criterion>
+      <criterion>Customer notification is triggered after successful initiation.</criterion>
+    </acceptance-criteria>
+  </story>
+  <story id="FE-SUP-004" priority="Medium">
+    <as-a>Support Agent</as-a>
+    <i-want>to view communication history</i-want>
+    <so-that>I can respond with full context</so-that>
+    <acceptance-criteria>
+      <criterion>Order-level timeline includes email/SMS/WhatsApp events.</criterion>
+      <criterion>Failed notifications are clearly marked.</criterion>
+      <criterion>Agent notes are append-only with timestamps.</criterion>
+    </acceptance-criteria>
+  </story>
+</user-stories>
